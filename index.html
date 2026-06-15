@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-units="metric">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <meta name="theme-color" content="#0b1416" />
+    <title>Pulse — Fitness Tracker</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2314b8a6'%3E%3Cpath d='M12 21s-7-4.5-9-9c-1.5-3.4 0-7 4-7 2 0 3.5 1 5 3 1.5-2 3-3 5-3 4 0 5.5 3.6 4 7-2 4.5-9 9-9 9z'/%3E%3C/svg%3E"
+    />
+
+    <link rel="manifest" href="manifest.json" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <header class="app-header" data-testid="app-header">
+        <div class="brand" data-testid="brand-logo">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#2dd4bf" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M4 17h5l2-5 3 10 3-7 2 4h9"
+                fill="none"
+                stroke="url(#g1)"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Pulse</span>
+            <span class="brand-sub">Fitness OS</span>
+          </div>
+        </div>
+
+        <nav class="tab-bar" id="tabBar" data-testid="primary-tabs">
+          <button
+            class="tab-btn active"
+            data-tab="dashboard"
+            data-testid="tab-dashboard"
+          >
+            Dashboard
+          </button>
+          <button
+            class="tab-btn"
+            data-tab="calendar"
+            data-testid="tab-calendar"
+          >
+            Calendar
+          </button>
+          <button
+            class="tab-btn"
+            data-tab="workouts"
+            data-testid="tab-workouts"
+          >
+            Workouts
+          </button>
+          <button
+            class="tab-btn"
+            data-tab="templates"
+            data-testid="tab-templates"
+          >
+            Templates
+          </button>
+          <button
+            class="tab-btn"
+            data-tab="calculators"
+            data-testid="tab-calculators"
+          >
+            Calculators
+          </button>
+          <button
+            class="tab-btn"
+            data-tab="progress"
+            data-testid="tab-progress"
+          >
+            Progress
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="icon-btn"
+            id="themeToggle"
+            data-testid="theme-toggle"
+            title="Toggle theme"
+            aria-label="Toggle theme"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+              />
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button
+            class="icon-btn"
+            id="settingsBtn"
+            data-testid="settings-button"
+            title="Settings"
+            aria-label="Settings"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06A2 2 0 1 1 4.27 16.96l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.36.16.72.32 1.06.49"
+              />
+            </svg>
+          </button>
+          <button
+            class="icon-btn mobile-menu-btn"
+            id="mobileMenuBtn"
+            data-testid="mobile-menu-button"
+            title="Menu"
+            aria-label="Menu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="mobile-drawer" id="mobileDrawer" data-testid="mobile-drawer">
+        <button class="drawer-link" data-tab="dashboard">Dashboard</button>
+        <button class="drawer-link" data-tab="calendar">Calendar</button>
+        <button class="drawer-link" data-tab="workouts">Workouts</button>
+        <button class="drawer-link" data-tab="templates">Templates</button>
+        <button class="drawer-link" data-tab="calculators">Calculators</button>
+        <button class="drawer-link" data-tab="progress">Progress</button>
+      </div>
+
+      <main class="app-main" id="appMain">
+        <section
+          class="tab-panel active"
+          data-panel="dashboard"
+          data-testid="panel-dashboard"
+        >
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">
+                Welcome back<span class="dot-accent">.</span>
+              </h1>
+              <p class="panel-sub" id="dashGreeting">
+                Here's your wellness snapshot for today.
+              </p>
+            </div>
+            <div class="quick-pill" data-testid="today-pill">
+              <span class="pill-dot"></span>
+              <span id="todayLabel">—</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid" data-testid="kpi-grid">
+            <div class="kpi-card glass kpi-bmi" data-testid="kpi-bmi">
+              <div class="kpi-label">BMI</div>
+              <div class="kpi-value" id="kpiBmi">—</div>
+              <div class="kpi-foot" id="kpiBmiCat">Set profile</div>
+            </div>
+            <div class="kpi-card glass" data-testid="kpi-bmr">
+              <div class="kpi-label">BMR</div>
+              <div class="kpi-value" id="kpiBmr">—</div>
+              <div class="kpi-foot">kcal / day</div>
+            </div>
+            <div class="kpi-card glass" data-testid="kpi-protein">
+              <div class="kpi-label">Protein</div>
+              <div class="kpi-value" id="kpiProtein">—</div>
+              <div class="kpi-foot">g / day</div>
+            </div>
+            <div class="kpi-card glass" data-testid="kpi-water">
+              <div class="kpi-label">Water</div>
+              <div class="kpi-value" id="kpiWater">—</div>
+              <div class="kpi-foot">recommended</div>
+            </div>
+            <div class="kpi-card glass" data-testid="kpi-completed">
+              <div class="kpi-label">Workouts done</div>
+              <div class="kpi-value" id="kpiCompleted">0</div>
+              <div class="kpi-foot">all-time</div>
+            </div>
+            <div class="kpi-card glass" data-testid="kpi-streak">
+              <div class="kpi-label">Current streak</div>
+              <div class="kpi-value">
+                <span id="kpiStreak">0</span
+                ><span class="unit-small">days</span>
+              </div>
+              <div class="kpi-foot">keep it going</div>
+            </div>
+            <div class="kpi-card glass" data-testid="kpi-longest">
+              <div class="kpi-label">Longest streak</div>
+              <div class="kpi-value">
+                <span id="kpiLongest">0</span
+                ><span class="unit-small">days</span>
+              </div>
+              <div class="kpi-foot">personal best</div>
+            </div>
+            <div class="kpi-card glass" data-testid="kpi-rate">
+              <div class="kpi-label">Completion rate</div>
+              <div class="kpi-value">
+                <span id="kpiRate">0</span><span class="unit-small">%</span>
+              </div>
+              <div class="kpi-foot">last 30 days</div>
+            </div>
+          </div>
+
+          <div class="ee-wrap glass" data-testid="energy-expenditure">
+            <div class="ee-head">
+              <div>
+                <h2 class="section-title">Energy Expenditure</h2>
+                <p class="section-sub">
+                  Breakdown of how your body burns calories today.
+                </p>
+              </div>
+              <div class="ee-total">
+                <span class="ee-total-label">Total TDEE</span>
+                <span class="ee-total-value" id="eeTotal">—</span>
+                <span class="ee-total-unit">kcal</span>
+              </div>
+            </div>
+
+            <div class="ee-grid">
+              <div class="ee-chart-card">
+                <canvas id="eeDoughnut" height="240"></canvas>
+              </div>
+
+              <div class="ee-bars">
+                <div class="ee-bar-row" data-key="bmr">
+                  <div class="ee-bar-head">
+                    <span class="dot c-bmr"></span>
+                    <span class="ee-bar-name">BMR</span>
+                    <span class="ee-bar-val"
+                      ><span id="eeBmr">0</span> kcal ·
+                      <span id="eeBmrPct">0</span>%</span
+                    >
+                  </div>
+                  <div class="ee-bar-track">
+                    <div class="ee-bar-fill c-bmr" id="eeBmrFill"></div>
+                  </div>
+                  <p class="ee-bar-desc">Calories burned at complete rest.</p>
+                </div>
+                <div class="ee-bar-row" data-key="neat">
+                  <div class="ee-bar-head">
+                    <span class="dot c-neat"></span>
+                    <span class="ee-bar-name">NEAT</span>
+                    <span class="ee-bar-val"
+                      ><span id="eeNeat">0</span> kcal ·
+                      <span id="eeNeatPct">0</span>%</span
+                    >
+                  </div>
+                  <div class="ee-bar-track">
+                    <div class="ee-bar-fill c-neat" id="eeNeatFill"></div>
+                  </div>
+                  <p class="ee-bar-desc">
+                    Daily movement outside planned exercise.
+                  </p>
+                </div>
+                <div class="ee-bar-row" data-key="ex">
+                  <div class="ee-bar-head">
+                    <span class="dot c-ex"></span>
+                    <span class="ee-bar-name">Exercise</span>
+                    <span class="ee-bar-val"
+                      ><span id="eeEx">0</span> kcal ·
+                      <span id="eeExPct">0</span>%</span
+                    >
+                  </div>
+                  <div class="ee-bar-track">
+                    <div class="ee-bar-fill c-ex" id="eeExFill"></div>
+                  </div>
+                  <p class="ee-bar-desc">Planned exercise activity.</p>
+                </div>
+                <div class="ee-bar-row" data-key="tef">
+                  <div class="ee-bar-head">
+                    <span class="dot c-tef"></span>
+                    <span class="ee-bar-name">TEF</span>
+                    <span class="ee-bar-val"
+                      ><span id="eeTef">0</span> kcal ·
+                      <span id="eeTefPct">0</span>%</span
+                    >
+                  </div>
+                  <div class="ee-bar-track">
+                    <div class="ee-bar-fill c-tef" id="eeTefFill"></div>
+                  </div>
+                  <p class="ee-bar-desc">
+                    Calories burned digesting food (~10%).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ee-stacked-wrap">
+              <h3 class="mini-title">Stacked overview</h3>
+              <canvas id="eeStacked" height="80"></canvas>
+            </div>
+
+            <div class="ee-inputs">
+              <h3 class="mini-title">Activity inputs</h3>
+              <div class="form-row">
+                <label class="field">
+                  <span>Activity level</span>
+                  <select id="eeActivity" data-testid="ee-activity">
+                    <option value="1.2">Sedentary (little/no exercise)</option>
+                    <option value="1.375">Light (1–3 days/week)</option>
+                    <option value="1.55" selected>
+                      Moderate (3–5 days/week)
+                    </option>
+                    <option value="1.725">Very active (6–7 days/week)</option>
+                    <option value="1.9">Athlete (2x/day)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Exercise duration (min)</span>
+                  <input
+                    type="number"
+                    id="eeDuration"
+                    min="0"
+                    value="45"
+                    data-testid="ee-duration"
+                  />
+                </label>
+                <label class="field">
+                  <span>Exercise intensity</span>
+                  <select id="eeIntensity" data-testid="ee-intensity">
+                    <option value="3">Low</option>
+                    <option value="6" selected>Moderate</option>
+                    <option value="9">High</option>
+                    <option value="12">Very high</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="tab-panel"
+          data-panel="calendar"
+          data-testid="panel-calendar"
+        >
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">Calendar</h1>
+              <p class="panel-sub">
+                Pick a day to view, plan, and check off your training.
+              </p>
+            </div>
+          </div>
+
+          <div class="calendar-layout">
+            <div class="calendar-card glass">
+              <div class="cal-head">
+                <button
+                  class="icon-btn ghost"
+                  id="calPrev"
+                  data-testid="calendar-prev"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <div class="cal-month-label">
+                  <h2 id="calMonthYear">—</h2>
+                  <button
+                    class="text-btn"
+                    id="calToday"
+                    data-testid="calendar-today"
+                  >
+                    Today
+                  </button>
+                </div>
+                <button
+                  class="icon-btn ghost"
+                  id="calNext"
+                  data-testid="calendar-next"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="cal-weekdays">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span
+                ><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+              <div
+                class="cal-grid"
+                id="calGrid"
+                data-testid="calendar-grid"
+              ></div>
+              <div class="cal-legend">
+                <span><i class="lg lg-done"></i> Completed</span>
+                <span><i class="lg lg-planned"></i> Planned</span>
+                <span><i class="lg lg-rest"></i> Rest day</span>
+              </div>
+            </div>
+
+            <div class="day-detail glass" data-testid="day-detail">
+              <div class="dd-head">
+                <div>
+                  <span class="dd-eyebrow">Selected day</span>
+                  <h2 id="ddDateLabel">—</h2>
+                </div>
+                <div class="dd-actions">
+                  <button
+                    class="btn ghost"
+                    id="ddRestDayBtn"
+                    data-testid="rest-day-button"
+                  >
+                    Rest day
+                  </button>
+                  <button
+                    class="btn primary"
+                    id="ddAddWorkoutBtn"
+                    data-testid="add-workout-button"
+                  >
+                    + Workout
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="dd-workouts"
+                id="ddWorkouts"
+                data-testid="day-workouts"
+              ></div>
+
+              <div class="dd-notes">
+                <div class="dd-notes-head">
+                  <h3>Notes</h3>
+                  <span class="autosave-hint" id="notesSavedHint"
+                    >Auto-saved</span
+                  >
+                </div>
+                <textarea
+                  id="ddNotes"
+                  data-testid="day-notes"
+                  placeholder="Reflections, mood, energy, soreness…"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="tab-panel"
+          data-panel="workouts"
+          data-testid="panel-workouts"
+        >
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">Workouts</h1>
+              <p class="panel-sub">
+                All your workouts for <span id="wkDateLabel">today</span>.
+              </p>
+            </div>
+            <div class="head-actions">
+              <button
+                class="btn ghost"
+                id="wkApplyTemplateBtn"
+                data-testid="apply-template-button"
+              >
+                Apply template
+              </button>
+              <button
+                class="btn primary"
+                id="wkAddBtn"
+                data-testid="workouts-add-button"
+              >
+                + New workout
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="workouts-list"
+            id="workoutsList"
+            data-testid="workouts-list"
+          ></div>
+        </section>
+
+        <section
+          class="tab-panel"
+          data-panel="templates"
+          data-testid="panel-templates"
+        >
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">Templates</h1>
+              <p class="panel-sub">
+                Reusable workouts you can drop onto any day.
+              </p>
+            </div>
+            <button
+              class="btn primary"
+              id="tplNewBtn"
+              data-testid="template-new-button"
+            >
+              + New template
+            </button>
+          </div>
+
+          <div
+            class="templates-grid"
+            id="templatesGrid"
+            data-testid="templates-grid"
+          ></div>
+        </section>
+
+        <section
+          class="tab-panel"
+          data-panel="calculators"
+          data-testid="panel-calculators"
+        >
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">Calculators</h1>
+              <p class="panel-sub">
+                Tune your numbers — they power your dashboard.
+              </p>
+            </div>
+            <div class="unit-toggle" data-testid="unit-toggle">
+              <button
+                class="unit-opt active"
+                data-units="metric"
+                data-testid="unit-metric"
+              >
+                Metric
+              </button>
+              <button
+                class="unit-opt"
+                data-units="imperial"
+                data-testid="unit-imperial"
+              >
+                Imperial
+              </button>
+            </div>
+          </div>
+
+          <div class="calc-grid">
+            <div class="calc-card glass" data-testid="calc-bmi">
+              <div class="calc-card-head">
+                <h2>BMI</h2>
+                <span class="calc-tag">Body Mass Index</span>
+              </div>
+              <div class="bmi-gauge-wrap">
+                <svg id="bmiGauge" class="bmi-gauge" viewBox="0 0 200 150">
+                  <defs>
+                    <linearGradient id="bmiGrad" x1="0" x2="1" y1="0" y2="0">
+                      <stop offset="0%" stop-color="#60a5fa" />
+                      <stop offset="33%" stop-color="#34d399" />
+                      <stop offset="66%" stop-color="#fbbf24" />
+                      <stop offset="100%" stop-color="#f87171" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M20 110 A80 80 0 0 1 180 110"
+                    stroke="rgba(148,163,184,0.18)"
+                    stroke-width="18"
+                    fill="none"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M20 110 A80 80 0 0 1 180 110"
+                    stroke="url(#bmiGrad)"
+                    stroke-width="14"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-dasharray="251.3"
+                    stroke-dashoffset="0"
+                    class="bmi-arc"
+                  />
+                  <g
+                    class="bmi-ticks"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    opacity="0.6"
+                  >
+                    <line x1="20" y1="110" x2="20" y2="100" />
+                    <line x1="60" y1="38" x2="65" y2="46" />
+                    <line x1="100" y1="22" x2="100" y2="32" />
+                    <line x1="140" y1="38" x2="135" y2="46" />
+                    <line x1="180" y1="110" x2="180" y2="100" />
+                  </g>
+
+                  <text
+                    x="100"
+                    y="132"
+                    text-anchor="middle"
+                    class="bmi-num"
+                    id="bmiNumText"
+                  >
+                    —
+                  </text>
+                  <text
+                    x="100"
+                    y="148"
+                    text-anchor="middle"
+                    class="bmi-cat"
+                    id="bmiCatText"
+                  >
+                    enter data
+                  </text>
+                </svg>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span>Height (<span class="u-height">cm</span>)</span>
+                  <input
+                    type="number"
+                    id="bmiHeight"
+                    data-testid="bmi-height"
+                    placeholder="175"
+                  />
+                </label>
+                <label class="field">
+                  <span>Weight (<span class="u-weight">kg</span>)</span>
+                  <input
+                    type="number"
+                    id="bmiWeight"
+                    data-testid="bmi-weight"
+                    placeholder="70"
+                  />
+                </label>
+              </div>
+              <div class="bmi-scale">
+                <span class="seg blue"></span><span class="seg green"></span
+                ><span class="seg yellow"></span><span class="seg red"></span>
+                <div class="bmi-scale-labels">
+                  <span>&lt;18.5</span><span>18.5–25</span><span>25–30</span
+                  ><span>30+</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-card glass" data-testid="calc-bmr">
+              <div class="calc-card-head">
+                <h2>BMR</h2>
+                <span class="calc-tag">Mifflin-St Jeor</span>
+              </div>
+              <div class="big-number">
+                <span id="bmrValue">—</span
+                ><span class="big-unit">kcal/day</span>
+              </div>
+              <p class="muted">Energy your body burns at complete rest.</p>
+              <div class="form-row">
+                <label class="field">
+                  <span>Age</span>
+                  <input
+                    type="number"
+                    id="bmrAge"
+                    data-testid="bmr-age"
+                    placeholder="28"
+                  />
+                </label>
+                <label class="field">
+                  <span>Gender</span>
+                  <select id="bmrGender" data-testid="bmr-gender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span>Height (<span class="u-height">cm</span>)</span>
+                  <input
+                    type="number"
+                    id="bmrHeight"
+                    data-testid="bmr-height"
+                    placeholder="175"
+                  />
+                </label>
+                <label class="field">
+                  <span>Weight (<span class="u-weight">kg</span>)</span>
+                  <input
+                    type="number"
+                    id="bmrWeight"
+                    data-testid="bmr-weight"
+                    placeholder="70"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div class="calc-card glass" data-testid="calc-protein">
+              <div class="calc-card-head">
+                <h2>Protein</h2>
+                <span class="calc-tag">grams / day</span>
+              </div>
+              <div class="protein-rows">
+                <div class="protein-row">
+                  <span class="pr-label">Maintenance</span>
+                  <span class="pr-val" id="protMaint">—</span>
+                  <span class="pr-unit">g</span>
+                </div>
+                <div class="protein-row">
+                  <span class="pr-label">Muscle gain</span>
+                  <span class="pr-val" id="protGain">—</span>
+                  <span class="pr-unit">g</span>
+                </div>
+                <div class="protein-row">
+                  <span class="pr-label">Fat loss</span>
+                  <span class="pr-val" id="protLoss">—</span>
+                  <span class="pr-unit">g</span>
+                </div>
+              </div>
+              <p class="muted">
+                Based on weight × goal multipliers (1.6 / 2.2 / 2.4 g/kg).
+              </p>
+            </div>
+
+            <div class="calc-card glass" data-testid="calc-water">
+              <div class="calc-card-head">
+                <h2>Water</h2>
+                <span class="calc-tag">hydration</span>
+              </div>
+              <div class="big-number">
+                <span id="waterL">—</span><span class="big-unit">L/day</span>
+              </div>
+              <div class="sub-number">
+                <span id="waterMl">—</span> ml/day ·
+                <span id="waterOz">—</span> oz/day
+              </div>
+              <div
+                class="water-glasses"
+                id="waterGlasses"
+                aria-hidden="true"
+              ></div>
+              <p class="muted">Recommended ≈ 35 ml × weight (kg).</p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="tab-panel"
+          data-panel="progress"
+          data-testid="panel-progress"
+        >
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">Progress</h1>
+              <p class="panel-sub">Your training history at a glance.</p>
+            </div>
+          </div>
+
+          <div class="prog-grid">
+            <div class="prog-stat glass">
+              <span class="ps-label">Total workouts</span
+              ><span class="ps-value" id="psTotal">0</span>
+            </div>
+            <div class="prog-stat glass">
+              <span class="ps-label">Weekly completion</span
+              ><span class="ps-value"><span id="psWeekly">0</span>%</span>
+            </div>
+            <div class="prog-stat glass">
+              <span class="ps-label">Monthly completion</span
+              ><span class="ps-value"><span id="psMonthly">0</span>%</span>
+            </div>
+            <div class="prog-stat glass">
+              <span class="ps-label">Current streak</span
+              ><span class="ps-value"><span id="psStreak">0</span> d</span>
+            </div>
+            <div class="prog-stat glass">
+              <span class="ps-label">Longest streak</span
+              ><span class="ps-value"><span id="psLongest">0</span> d</span>
+            </div>
+            <div class="prog-stat glass">
+              <span class="ps-label">Exercises done</span
+              ><span class="ps-value" id="psExercises">0</span>
+            </div>
+            <div class="prog-stat glass">
+              <span class="ps-label">Active days</span
+              ><span class="ps-value" id="psActive">0</span>
+            </div>
+            <div class="prog-stat glass">
+              <span class="ps-label">Avg. workout / week</span
+              ><span class="ps-value" id="psAvg">0</span>
+            </div>
+          </div>
+
+          <div class="prog-card glass">
+            <h2 class="section-title">Last 30 days</h2>
+            <p class="section-sub">
+              Each cell = one day. Intensity reflects exercises completed.
+            </p>
+            <div
+              class="heatmap"
+              id="progHeatmap"
+              data-testid="progress-heatmap"
+            ></div>
+          </div>
+
+          <div class="prog-card glass">
+            <h2 class="section-title">Weekly trend</h2>
+            <canvas id="progTrend" height="100"></canvas>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-tabs" data-testid="bottom-tabs">
+        <button class="btab" data-tab="dashboard">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="3" y="3" width="7" height="9" />
+            <rect x="14" y="3" width="7" height="5" />
+            <rect x="14" y="12" width="7" height="9" />
+            <rect x="3" y="16" width="7" height="5" /></svg
+          ><span>Home</span>
+        </button>
+        <button class="btab" data-tab="calendar">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" /></svg
+          ><span>Calendar</span>
+        </button>
+        <button class="btab" data-tab="workouts">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M6.5 6.5l11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M7 17l-5 5M17 7l5-5"
+            /></svg
+          ><span>Train</span>
+        </button>
+        <button class="btab" data-tab="calculators">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="4" y="2" width="16" height="20" rx="2" />
+            <line x1="8" y1="6" x2="16" y2="6" />
+            <line x1="8" y1="10" x2="8" y2="10" />
+            <line x1="12" y1="10" x2="12" y2="10" />
+            <line x1="16" y1="10" x2="16" y2="10" />
+            <line x1="8" y1="14" x2="8" y2="14" />
+            <line x1="12" y1="14" x2="12" y2="14" />
+            <line x1="16" y1="14" x2="16" y2="14" />
+            <line x1="8" y1="18" x2="16" y2="18" /></svg
+          ><span>Calc</span>
+        </button>
+        <button class="btab" data-tab="progress">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="3 17 9 11 13 15 21 7" />
+            <polyline points="14 7 21 7 21 14" /></svg
+          ><span>Progress</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="modal" id="modalWorkout" data-testid="modal-workout">
+      <div class="modal-card glass">
+        <div class="modal-head">
+          <h3 id="modalWorkoutTitle">New workout</h3>
+          <button
+            class="icon-btn ghost"
+            data-close-modal="modalWorkout"
+            aria-label="Close"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <label class="field">
+            <span>Workout name</span>
+            <input
+              type="text"
+              id="wkName"
+              placeholder="Push day, Morning HIIT…"
+              data-testid="workout-name-input"
+            />
+          </label>
+
+          <div class="ex-list-head">
+            <h4>Exercises</h4>
+            <div class="ex-list-actions">
+              <button
+                class="btn small ghost"
+                id="wkAddCustomExBtn"
+                data-testid="add-custom-exercise"
+              >
+                + Custom
+              </button>
+              <button
+                class="btn small primary"
+                id="wkPickExBtn"
+                data-testid="pick-exercise"
+              >
+                + From library
+              </button>
+            </div>
+          </div>
+          <div
+            class="exercise-edit-list"
+            id="wkExList"
+            data-testid="workout-exercise-list"
+          ></div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn ghost" data-close-modal="modalWorkout">
+            Cancel
+          </button>
+          <button
+            class="btn primary"
+            id="wkSaveBtn"
+            data-testid="workout-save-button"
+          >
+            Save workout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modalExPicker" data-testid="modal-ex-picker">
+      <div class="modal-card glass">
+        <div class="modal-head">
+          <h3>Choose exercise</h3>
+          <button
+            class="icon-btn ghost"
+            data-close-modal="modalExPicker"
+            aria-label="Close"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <input
+            type="text"
+            id="exPickerSearch"
+            placeholder="Search exercise or muscle…"
+            class="search-input"
+            data-testid="ex-picker-search"
+          />
+          <div class="ex-pick-chips" id="exPickerChips"></div>
+          <div
+            class="ex-pick-list"
+            id="exPickerList"
+            data-testid="ex-picker-list"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modalExInfo" data-testid="modal-ex-info">
+      <div class="modal-card glass">
+        <div class="modal-head">
+          <h3 id="exInfoName">Exercise</h3>
+          <button
+            class="icon-btn ghost"
+            data-close-modal="modalExInfo"
+            aria-label="Close"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="exInfoBody"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="modalTemplate" data-testid="modal-template">
+      <div class="modal-card glass">
+        <div class="modal-head">
+          <h3 id="modalTemplateTitle">New template</h3>
+          <button
+            class="icon-btn ghost"
+            data-close-modal="modalTemplate"
+            aria-label="Close"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <label class="field">
+            <span>Template name</span>
+            <input
+              type="text"
+              id="tplName"
+              placeholder="Push, Pull, Legs…"
+              data-testid="template-name-input"
+            />
+          </label>
+          <div class="ex-list-head">
+            <h4>Exercises</h4>
+            <div class="ex-list-actions">
+              <button class="btn small ghost" id="tplAddCustomExBtn">
+                + Custom
+              </button>
+              <button class="btn small primary" id="tplPickExBtn">
+                + From library
+              </button>
+            </div>
+          </div>
+          <div
+            class="exercise-edit-list"
+            id="tplExList"
+            data-testid="template-exercise-list"
+          ></div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn ghost" data-close-modal="modalTemplate">
+            Cancel
+          </button>
+          <button
+            class="btn primary"
+            id="tplSaveBtn"
+            data-testid="template-save-button"
+          >
+            Save template
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modalApplyTpl" data-testid="modal-apply-template">
+      <div class="modal-card glass">
+        <div class="modal-head">
+          <h3>Apply a template</h3>
+          <button
+            class="icon-btn ghost"
+            data-close-modal="modalApplyTpl"
+            aria-label="Close"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="muted">
+            Selected day: <strong id="applyTplDate">—</strong>
+          </p>
+          <div class="apply-tpl-list" id="applyTplList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modalMove" data-testid="modal-move">
+      <div class="modal-card glass">
+        <div class="modal-head">
+          <h3>Move workout</h3>
+          <button
+            class="icon-btn ghost"
+            data-close-modal="modalMove"
+            aria-label="Close"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <label class="field">
+            <span>New date</span>
+            <input
+              type="date"
+              id="moveDateInput"
+              data-testid="move-date-input"
+            />
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button class="btn ghost" data-close-modal="modalMove">Cancel</button>
+          <button
+            class="btn primary"
+            id="moveConfirmBtn"
+            data-testid="move-confirm-button"
+          >
+            Move
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modalSettings" data-testid="modal-settings">
+      <div class="modal-card glass wide">
+        <div class="modal-head">
+          <h3>Settings</h3>
+          <button
+            class="icon-btn ghost"
+            data-close-modal="modalSettings"
+            aria-label="Close"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="settings-grid">
+            <div class="settings-section">
+              <h4>Profile</h4>
+              <div class="form-row">
+                <label class="field"
+                  ><span>Name</span
+                  ><input
+                    type="text"
+                    id="setName"
+                    data-testid="settings-name"
+                    placeholder="Your name"
+                /></label>
+                <label class="field"
+                  ><span>Age</span
+                  ><input type="number" id="setAge" data-testid="settings-age"
+                /></label>
+              </div>
+              <div class="form-row">
+                <label class="field"
+                  ><span>Gender</span>
+                  <select id="setGender" data-testid="settings-gender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </label>
+                <label class="field"
+                  ><span>Height (<span class="u-height">cm</span>)</span
+                  ><input
+                    type="number"
+                    id="setHeight"
+                    data-testid="settings-height"
+                /></label>
+                <label class="field"
+                  ><span>Weight (<span class="u-weight">kg</span>)</span
+                  ><input
+                    type="number"
+                    id="setWeight"
+                    data-testid="settings-weight"
+                /></label>
+              </div>
+            </div>
+            <div class="settings-section">
+              <h4>Preferences</h4>
+              <div class="setting-row">
+                <span>Dark mode</span>
+                <label class="switch"
+                  ><input
+                    type="checkbox"
+                    id="setDark"
+                    data-testid="settings-dark" /><span class="slider"></span
+                ></label>
+              </div>
+              <div class="setting-row">
+                <span>Units</span>
+                <div class="unit-toggle small" data-testid="settings-units">
+                  <button class="unit-opt" data-units="metric">Metric</button>
+                  <button class="unit-opt" data-units="imperial">
+                    Imperial
+                  </button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span>Backup Data</span>
+                <button
+                  class="btn ghost small"
+                  id="setExportBtn"
+                  data-testid="settings-export"
+                >
+                  Export JSON
+                </button>
+              </div>
+              <div class="setting-row">
+                <span>Restore Data</span>
+                <button
+                  class="btn ghost small"
+                  id="setImportBtn"
+                  data-testid="settings-import"
+                >
+                  Import JSON
+                </button>
+                <input
+                  type="file"
+                  id="importFile"
+                  accept=".json"
+                  class="hidden"
+                />
+              </div>
+              <div class="setting-row danger">
+                <span>Reset all data</span>
+                <button
+                  class="btn danger"
+                  id="setResetBtn"
+                  data-testid="settings-reset"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn ghost" data-close-modal="modalSettings">
+            Close
+          </button>
+          <button
+            class="btn primary"
+            id="setSaveBtn"
+            data-testid="settings-save"
+          >
+            Save changes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./sw.js")
+            .catch((err) => console.log("SW Registration failed: ", err));
+        });
+      }
+    </script>
+  </body>
+</html>
